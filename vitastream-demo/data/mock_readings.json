@@ -1,0 +1,5 @@
+[
+  {"ts": 1717228800000, "readings": {"farm-a": {"pH": 7.1, "tds": 310, "nitrate": 22}, "farm-b": {"pH": 7.0, "tds": 295, "nitrate": 20}, "well-1": {"pH": 6.9, "tds": 340, "nitrate": 25}, "well-2": {"pH": 7.2, "tds": 320, "nitrate": 18}}},
+  {"ts": 1717228860000, "readings": {"farm-a": {"pH": 7.0, "tds": 305, "nitrate": 24}, "farm-b": {"pH": 6.8, "tds": 310, "nitrate": 26}, "well-1": {"pH": 7.3, "tds": 330, "nitrate": 21}, "well-2": {"pH": 6.7, "tds": 300, "nitrate": 20}}},
+  {"ts": 1717228920000, "readings": {"farm-a": {"pH": 6.9, "tds": 320, "nitrate": 28}, "farm-b": {"pH": 7.4, "tds": 315, "nitrate": 23}, "well-1": {"pH": 7.0, "tds": 335, "nitrate": 20}, "well-2": {"pH": 7.1, "tds": 310, "nitrate": 19}}}
+]

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitaStream MVP</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="branding">
+      <div class="logo">💧</div>
+      <div>
+        <div class="title">VitaStream</div>
+        <div class="subtitle" data-i18n="subtitle">Groundwater safety for farmers</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="lang-toggle">
+        <button id="lang-en" class="btn btn-ghost">EN</button>
+        <button id="lang-hi" class="btn btn-ghost">हिन्दी</button>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="offlineToggle" />
+        <span class="slider"></span>
+      </label>
+      <span class="switch-label" data-i18n="offline">Offline</span>
+    </div>
+  </header>
+
+  <main>
+    <nav class="tabs">
+      <button class="tab active" data-tab="farmer" id="tab-farmer" data-i18n="farmerView">Farmer View</button>
+      <button class="tab" data-tab="partner" id="tab-partner" data-i18n="partnerView">Partner View</button>
+    </nav>
+
+    <section id="farmer" class="tab-content active">
+      <div class="status-card">
+        <div class="status-header">
+          <div class="status-dot" id="statusDot"></div>
+          <div class="status-texts">
+            <div class="status-title" id="statusTitle">Safe</div>
+            <div class="status-subtitle" id="statusSubtitle" data-i18n="statusSubtitle">Real-time water quality near your farm</div>
+          </div>
+        </div>
+        <div class="metrics" id="metrics"></div>
+        <div class="advice" id="advice"></div>
+        <div class="status-actions">
+          <button id="whatToDoBtn" class="btn btn-primary" data-i18n="whatToDo">What should I do?</button>
+          <button id="triggerSpikeBtn" class="btn btn-warn" data-i18n="triggerSpike">Trigger Spike</button>
+        </div>
+      </div>
+
+      <div class="hash-card">
+        <div class="hash-title" data-i18n="blockchainTitle">Reading Hash (Blockchain simulation)</div>
+        <code id="readingHash">—</code>
+      </div>
+
+      <div id="alertBanner" class="alert hidden">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-text" id="alertText">High contamination detected! Apply bio-filter and avoid irrigation today.</div>
+        <button id="dismissAlert" class="btn btn-ghost">×</button>
+      </div>
+    </section>
+
+    <section id="partner" class="tab-content">
+      <div class="partner-controls">
+        <div class="control-group">
+          <label for="timeSlider" data-i18n="timeline">Timeline</label>
+          <input type="range" id="timeSlider" min="0" max="0" value="0" />
+          <span id="timeLabel">—</span>
+        </div>
+        <div class="legend">
+          <span data-i18n="riskLegend">Risk:</span>
+          <span class="legend-dot low"></span> <span data-i18n="low">Low</span>
+          <span class="legend-dot med"></span> <span data-i18n="medium">Medium</span>
+          <span class="legend-dot high"></span> <span data-i18n="high">High</span>
+        </div>
+      </div>
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© VitaStream</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
